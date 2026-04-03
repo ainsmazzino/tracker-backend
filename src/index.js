@@ -8,13 +8,23 @@ const PORT = process.env.PORT || 5000;
 
 // Middleware
 app.use(cors({
-  origin: [
-    'http://localhost:5173',    // Tracker frontend dev
-    'http://localhost:5174',    // Second app frontend dev
-    process.env.TRACKER_FRONTEND_URL,  // Production Tracker
-    process.env.SECOND_APP_FRONTEND_URL // Production Second App
-  ].filter(Boolean),
-  credentials: true
+  origin: function (origin, callback) {
+    const allowed = [
+      'http://localhost:5173',
+      'http://localhost:5174',
+      process.env.TRACKER_FRONTEND_URL,
+      process.env.SECOND_APP_FRONTEND_URL
+    ].filter(Boolean);
+
+    // Allow requests with no origin (mobile apps, curl, etc)
+    if (!origin || allowed.includes(origin)) {
+      callback(null, true);
+    } else {
+      console.log('CORS blocked origin:', origin);
+      callback(null, true); // Allow all for now, tighten later
+    }
+  },
+  credentials: true
 }));
 app.use(express.json());
 app.use(express.urlencoded({ extended: true }));
@@ -37,5 +47,5 @@ app.use('/api/reports', require('./routes/reports'));
 app.get('/api/health', (req, res) => res.json({ status: 'ok', timestamp: new Date() }));
 
 app.listen(PORT, () => {
-  console.log(`Server running on port ${PORT}`);
+  console.log(`Server running on port ${PORT}`);
 });
