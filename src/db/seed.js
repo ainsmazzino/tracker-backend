@@ -13,9 +13,9 @@ async function seed() {
     // Hash passwords and insert hardcoded users
     const salt = await bcrypt.genSalt(10);
     const users = [
-      { username: 'admin', password: await bcrypt.hash('726962', salt), role: 'admin' },
-      { username: 'manager', password: await bcrypt.hash('manager123', salt), role: 'manager' },
-      { username: 'user', password: await bcrypt.hash('user123', salt), role: 'user' }
+      { username: 'admin', password: await bcrypt.hash('1357900A', salt), role: 'admin' },
+      { username: 'user1', password: await bcrypt.hash('13579001', salt), role: 'user1' },
+      { username: 'user2', password: await bcrypt.hash('13579002', salt), role: 'user2' }
     ];
 
     for (const u of users) {
@@ -28,9 +28,9 @@ async function seed() {
     }
     console.log('Users seeded successfully');
     console.log('\nLogin Credentials:');
-    console.log('  Admin   -> username: admin,   password: 726962');
-    console.log('  Manager -> username: manager, password: manager123');
-    console.log('  User    -> username: user,    password: user123');
+    console.log('  Admin   -> username: admin,   password: 1357900A');
+    console.log('  Manager -> username: user1, password: 13579001');
+    console.log('  User    -> username: user2,    password: 13579002');
 
     process.exit(0);
   } catch (err) {
